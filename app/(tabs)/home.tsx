@@ -791,6 +791,12 @@ export default function HomeScreen() {
             const updated = payload.new as { id: string; status: string };
             if (updated.status !== "pending") {
               setOffers((prev) => prev.filter((o) => o.offer_id !== updated.id));
+            } else {
+              // An expired offer made pending again: the order is back up for
+              // grabs (its rider released it, or the server re-offered it).
+              // That arrives as an UPDATE, not an INSERT, so fetch now.
+              fetchOffers();
+              Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
             }
           }
         )

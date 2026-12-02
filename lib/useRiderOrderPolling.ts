@@ -4,8 +4,15 @@ import type { MutableRefObject } from "react";
 /** Active-order poll cadence while the rider is online / deliberately offline. */
 export const ACTIVE_ORDER_POLL_ONLINE_MS = 6000;
 export const ACTIVE_ORDER_POLL_OFFLINE_MS = 45000;
-/** Offers fallback poll; home.tsx's Realtime subscription delivers new offers instantly. */
-export const OFFERS_POLL_MS = 15000;
+/**
+ * Offers poll. home.tsx's Realtime subscription delivers new offers at once
+ * when it is connected, but it depends on the rider's Supabase session being
+ * restored; when that fails silently, this poll is the only way an offer
+ * reaches the rider. At 15 s a rider could sit up to 15 s behind every other
+ * rider on each order. 6 s matches the active-order poll, and it only runs
+ * while online with no active order.
+ */
+export const OFFERS_POLL_MS = 6000;
 
 export interface RiderOrderPollingOptions {
   token: string;

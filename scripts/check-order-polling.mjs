@@ -115,7 +115,7 @@ test("no request loop while an order is active: one fetch per 6 s tick", async (
 test("cadence: active order every 6 s online, every 45 s offline", async () => {
   assert.equal(ACTIVE_ORDER_POLL_ONLINE_MS, 6000);
   assert.equal(ACTIVE_ORDER_POLL_OFFLINE_MS, 45000);
-  assert.equal(OFFERS_POLL_MS, 15000);
+  assert.equal(OFFERS_POLL_MS, 6000);
 
   const offline = mountHarness();
   await signIn(offline, { online: false });
@@ -137,13 +137,13 @@ test("cadence: active order every 6 s online, every 45 s offline", async () => {
   online.unmount();
 });
 
-test("offers: fetched now and every 15 s while online with no active order; cleared and stopped otherwise", async () => {
+test("offers: fetched now and every 6 s while online with no active order; cleared and stopped otherwise", async () => {
   const h = mountHarness();
   await signIn(h, { online: true });
   assert.equal(h.log.offers.length, 1, "one immediate offers fetch");
   mock.timers.tick(OFFERS_POLL_MS);
   await settle();
-  assert.equal(h.log.offers.length, 2, "offers poll at 15 s");
+  assert.equal(h.log.offers.length, 2, "offers poll at 6 s");
 
   // An order gets assigned: offers are cleared and no longer polled.
   h.server.order = { id: "o1", order_code: "NN1" };
